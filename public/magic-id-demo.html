@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Magic ID Demo</title>
+    <link rel="webdaemon" href="magic-id-demo.yml">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="magic-id-demo.css">
+    <script type="module" src="magic-id-demo.js"></script>
+  </head>
+  <!-- This page is public. Never put data in it: data comes only from /api/. -->
+  <body>
+    <main id="app" hidden>
+      <h1>Magic ID Demo</h1>
+      <div id="loading" role="status">
+        <p>Loading data…</p>
+        <progress></progress>
+        <p id="slow" hidden></p>
+      </div>
+      <section id="content" hidden>
+        <p>You are signed in as <strong id="who"></strong>.</p>
+        <table>
+          <caption>Records from the Worker</caption>
+          <thead><tr><th scope="col">Company</th><th scope="col">Stage</th></tr></thead>
+          <tbody id="records"></tbody>
+        </table>
+        <button type="button" id="reload">Load again</button>
+      </section>
+    </main>
+  </body>
+</html>

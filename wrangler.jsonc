@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "magic-id-demo",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "vars": {
+    // The exact address people open the app at. Tokens issued for any other address are refused.
+    // Staging and live are different addresses, so each needs its own value.
+    "APP_URL": "https://magic-id-demo.YOUR-SUBDOMAIN.workers.dev/magic-id-demo.html"
+  },
+  // ALLOWED_DAEMONS is a secret, so the list of people is never in the repo:
+  //   npx wrangler secret put ALLOWED_DAEMONS
+  "assets": {
+    "directory": "./public",
+    // Required. The default redirects /magic-id-demo.html to /magic-id-demo, and an app's
+    // address is part of its Magic ID identity, so the launch would fail.
+    "html_handling": "none",
+    // The Worker answers these before any static file can.
+    "run_worker_first": ["/api/*", "/version"]
+  }
+}

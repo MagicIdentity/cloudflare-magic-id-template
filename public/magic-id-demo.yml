@@ -1,0 +1,6 @@
+title: Magic ID Demo
+
+# One token for this app's own Worker. It says who is calling and from which app, and grants
+# nothing: the Worker decides who gets in. ${source.host} is the host this file is served from.
+audience:
+  ${source.host}: {}
